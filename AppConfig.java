@@ -1,12 +1,20 @@
 public class AppConfig {
+    // Inicialización ansiosa: la única instancia se crea al cargar la clase
+    private static final AppConfig instance = new AppConfig();
+
     private String theme;
     private String language;
 
-    public AppConfig() {
+    // Constructor privado: nadie fuera de la clase puede usar new AppConfig()
+    private AppConfig() {
         // Load default settings
         this.theme = "Light";
         this.language = "EN";
         System.out.println("New AppConfig instance created!");
+    }
+
+    public static AppConfig getInstance() {
+        return instance;
     }
 
     public String getTheme() { return theme; }
